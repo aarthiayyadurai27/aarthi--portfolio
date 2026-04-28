@@ -102,6 +102,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fetch Projects (Removed, using static cards)
 
+    // Unique Custom Cursor Logic
+    const cursor = document.querySelector('.custom-cursor');
+    const cursorTrail = document.querySelector('.custom-cursor-trail');
+
+    if (cursor && cursorTrail) {
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Slight delay for trail
+            setTimeout(() => {
+                cursorTrail.style.left = e.clientX + 'px';
+                cursorTrail.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Hover effects for interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .timeline-content');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorTrail.style.width = '50px';
+                cursorTrail.style.height = '50px';
+                cursorTrail.style.backgroundColor = 'rgba(251, 191, 36, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorTrail.style.width = '30px';
+                cursorTrail.style.height = '30px';
+                cursorTrail.style.backgroundColor = 'transparent';
+            });
+        });
+    }
+
+    // 3D Tilt Effect for Project Cards
+    const tiltCards = document.querySelectorAll('.project-card');
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left; // x position within the element
+            const y = e.clientY - rect.top;  // y position within the element
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            // Calculate rotation (max 12 degrees)
+            const rotateX = ((y - centerY) / centerY) * -12; 
+            const rotateY = ((x - centerX) / centerX) * 12;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            card.style.transition = 'none';
+            card.style.zIndex = '10';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            // Reset position smoothly
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            card.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
+            card.style.zIndex = '1';
+        });
+    });
+
     // Contact Form Submit
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
