@@ -5,15 +5,15 @@
     --text-primary: #f8fafc;
     --text-secondary: #a1a1aa;
     
-    /* Yellow Interactions */
-    --accent-color: #facc15; /* Bright Cyber Yellow */
-    --accent-hover: #eab308; /* Slightly darker yellow for hover */
-    --border-color: #333333;
+    /* Yellow Interactions - Premium Amber */
+    --accent-color: #fbbf24;
+    --accent-hover: #f59e0b;
+    --border-color: rgba(255, 255, 255, 0.1);
     
     /* Shadows & Effects */
     --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 10px 30px rgba(250, 204, 21, 0.15); /* Yellow tinted shadow */
-    --shadow-glow: 0 0 15px rgba(250, 204, 21, 0.4);
+    --shadow-md: 0 10px 30px rgba(251, 191, 36, 0.15);
+    --shadow-glow: 0 0 15px rgba(251, 191, 36, 0.4);
     --font-main: 'Poppins', sans-serif;
 }
 
@@ -307,7 +307,9 @@ section {
 }
 
 .project-card {
-    background: var(--card-bg);
+    background: rgba(30, 30, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -396,7 +398,9 @@ section {
 .contact-card {
     max-width: 700px;
     margin: 0 auto;
-    background: var(--bg-color);
+    background: rgba(18, 18, 18, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 4rem;
     border-radius: 12px;
     border: 1px solid var(--border-color);
@@ -568,7 +572,9 @@ footer {
 }
 
 .timeline-content {
-    background: var(--card-bg);
+    background: rgba(30, 30, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 1.5rem 2rem;
     border-radius: 12px;
     border: 1px solid var(--border-color);
