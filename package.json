@@ -1,0 +1,41 @@
+{
+  "name": "aarthi-portfolio-universe",
+  "version": "1.0.0-infinity",
+  "description": "The digital universe of Aarthi A. Powered by coffee, code, and golden yellow aesthetics. 🚀✨",
+  "main": "server.js",
+  "superpower": "Turning complex problems into elegant, minimalist interfaces.",
+  "favorite_color": "#eab308 (Golden Yellow 💛)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Tests are for mortals. Just kidding, I write tests!\" && exit 0",
+    "easter-egg": "echo \"Hello there, curious developer! Thanks for exploring my source code! 😎 Let's connect!\"",
+    "coffee": "echo \"Brewing coffee... ☕ Error 418: I'm a teapot!\"",
+    "deploy:mars": "echo \"Establishing connection with Mars Rover... 🚀\""
+  },
+  "keywords": [
+    "portfolio",
+    "magic",
+    "code",
+    "awesomeness",
+    "full-stack",
+    "future-tech",
+    "glassmorphism",
+    "minimalist"
+  ],
+  "author": "Aarthi A. <developer@aarthi.dev>",
+  "license": "MIT",
+  "funding": {
+    "type": "coffee",
+    "url": "https://www.buymeacoffee.com/aarthi"
+  },
+  "engines": {
+    "node": ">= 18.0.0",
+    "npm": ">= 8.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.0"
+  }
+}
